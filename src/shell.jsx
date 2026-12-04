@@ -65,6 +65,10 @@ main:has(> .vc-band-outer:last-child) + .vc-ft { margin-top: 0; }
   color: rgba(255,255,255,.5); margin: 0 0 16px; font-weight: 800; }
 .vc-ft a { display: block; color: #C9D2CD; font-size: 14.5px; padding: 5px 0; text-decoration: none; }
 .vc-ft a:hover { color: #fff; }
+.vc-ft__legal { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0 0 26px; font-size: 12.5px; }
+.vc-ft__legal a { color: rgba(255,255,255,.6); text-decoration: none; }
+.vc-ft__legal a:hover { color: #fff; }
+.vc-ft__legal .vc-ft__arr { color: #fff; font-weight: 700; }
 .vc-ft__bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; display: flex; justify-content: space-between;
   font-size: 12.5px; color: rgba(255,255,255,.5); }
 .vc-ft__news { display: flex; gap: 8px; margin-top: 16px; }
@@ -293,8 +297,17 @@ function Footer() {
         </div>
         <div className="vc-ft__bottom">
           <span>© 2026 Vcore · Nutrición &amp; Rendimiento</span>
-          <span>Términos · Privacidad</span>
+          <span>Mendoza, Argentina</span>
         </div>
+        <nav className="vc-ft__legal" aria-label="Legales">
+          <a href="#/legales/arrepentimiento" className="vc-ft__arr">Botón de arrepentimiento</a>
+          <a href="#/legales/terminos">Términos y condiciones</a>
+          <a href="#/legales/privacidad">Privacidad</a>
+          <a href="#/legales/cookies">Cookies</a>
+          <a href="#/legales/envios">Envíos</a>
+          <a href="#/legales/devoluciones">Cambios y devoluciones</a>
+          <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a>
+        </nav>
       </div>
     </footer>
   );

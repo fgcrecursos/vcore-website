@@ -18,12 +18,15 @@ function parseHash() {
   if (parts[0] === 'nosotros') return { page: 'nosotros' };
   if (parts[0] === 'admin')    return { page: 'admin' };
   if (parts[0] === 'producto') return { page: 'product', id: parts[1] || '' };
+  if (parts[0] === 'legales')  return { page: 'legales', slug: parts[1] || 'terminos' };
+  if (parts[0] === 'arrepentimiento') return { page: 'legales', slug: 'arrepentimiento' };
   return { page: 'home' };
 }
 
 export default function App() {
   const initial = parseHash();
   const [page, setPage] = useState(initial.page);
+  const [legalSlug, setLegalSlug] = useState(initial.slug || 'terminos');
   const [active, setActive] = useState(() => {
     if (initial.page === 'product' && initial.id) {
       return window.VcoreData.products.find(p => p.id === initial.id) || window.VcoreData.products[0];
@@ -42,6 +45,7 @@ export default function App() {
     function applyRoute() {
       const r = parseHash();
       setPage(r.page);
+      if (r.slug) setLegalSlug(r.slug);
       if (r.page === 'product' && r.id) {
         const prod = window.VcoreData.products.find(p => p.id === r.id);
         if (prod) setActive(prod);
@@ -82,6 +86,7 @@ export default function App() {
   const CartDrawer = window.VcoreCartDrawer;
   const SearchOverlay = window.VcoreSearchOverlay;
   const AboutPage = window.VcoreAboutPage;
+  const LegalPage = window.VcoreLegalPage;
   const AdminPage = window.VcoreAdminPage;
 
   function addToCart(p, qty = 1, size) {
@@ -157,6 +162,7 @@ export default function App() {
       {page === 'shop'     && <Shop onAdd={addToCart} onOpen={openProduct} />}
       {page === 'product'  && <Product product={active} onAdd={addToCart} onOpen={openProduct} />}
       {page === 'nosotros' && <AboutPage />}
+      {page === 'legales'  && <LegalPage slug={legalSlug} />}
 
       <Footer />
 

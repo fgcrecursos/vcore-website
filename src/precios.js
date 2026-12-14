@@ -24,20 +24,20 @@
      'otra' no se puede borrar: es a la que cae cualquier zona que ya no exista. */
   const ENVIO_DEFAULT = {
     gratisSucursalDesde:  200000,
-    gratisDomicilioDesde: 300000,
+    gratisDomicilioDesde: 200000,
     costoSucursal:        8800,
     zonas: [
-      { id: 'mendoza-ciudad',        label: 'Ciudad de Mendoza',                                    costo: 3000 },
-      { id: 'godoy-cruz',            label: 'Godoy Cruz',                                            costo: 3000 },
-      { id: 'las-heras',             label: 'Las Heras (Centro y El Plumerillo)',                    costo: 3500 },
-      { id: 'las-heras-algarrobal',  label: 'Las Heras (Algarrobal, Panquegua, Borbollón)',           costo: 4000 },
-      { id: 'guaymallen',            label: 'Guaymallén (Centro y Villanueva)',                      costo: 3500 },
-      { id: 'guaymallen-corralitos', label: 'Guaymallén (Corralitos, Rodeo de la Cruz, Corralitos)',  costo: 4000 },
-      { id: 'maipu',                 label: 'Maipú',                                                 costo: 3500 },
-      { id: 'lujan',                 label: 'Luján de Cuyo (Centro y Carrodilla)',                   costo: 4000 },
-      { id: 'lujan-chacras',         label: 'Luján de Cuyo (Chacras, Vistalba, Mayor Drummond)',      costo: 4500 },
-      { id: 'perdriel',              label: 'Perdriel',                                               costo: 4500 },
-      { id: 'otra',                  label: 'Resto de la provincia / país',                           costo: 12000 },
+      { id: 'mendoza-ciudad',        label: 'Ciudad de Mendoza',                                    costo: 4000 },
+      { id: 'godoy-cruz',            label: 'Godoy Cruz',                                            costo: 4000 },
+      { id: 'las-heras',             label: 'Las Heras (Centro y El Plumerillo)',                    costo: 4500 },
+      { id: 'las-heras-algarrobal',  label: 'Las Heras (Algarrobal, Panquegua, Borbollón)',           costo: 5000 },
+      { id: 'guaymallen',            label: 'Guaymallén (Centro y Villanueva)',                      costo: 4500 },
+      { id: 'guaymallen-corralitos', label: 'Guaymallén (Corralitos, Rodeo de la Cruz, Corralitos)',  costo: 5000 },
+      { id: 'maipu',                 label: 'Maipú',                                                 costo: 4500 },
+      { id: 'lujan',                 label: 'Luján de Cuyo (Centro y Carrodilla)',                   costo: 5000 },
+      { id: 'lujan-chacras',         label: 'Luján de Cuyo (Chacras, Vistalba, Mayor Drummond)',      costo: 5500 },
+      { id: 'perdriel',              label: 'Perdriel',                                               costo: 5500 },
+      { id: 'otra',                  label: 'Resto de la provincia / país',                           costo: 13000 },
     ],
   };
 

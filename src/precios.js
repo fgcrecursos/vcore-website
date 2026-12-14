@@ -24,20 +24,20 @@
      'otra' no se puede borrar: es a la que cae cualquier zona que ya no exista. */
   const ENVIO_DEFAULT = {
     gratisSucursalDesde:  200000,
-    gratisDomicilioDesde: 300000,
+    gratisDomicilioDesde: 200000,
     costoSucursal:        8800,
     zonas: [
-      { id: 'mendoza-ciudad',        label: 'Ciudad de Mendoza',                                    costo: 3000, cps: ['5500', '5502'] },
-      { id: 'godoy-cruz',            label: 'Godoy Cruz',                                            costo: 3000, cps: ['5501', '5503', '5504', '5547'] },
-      { id: 'las-heras',             label: 'Las Heras (Centro y El Plumerillo)',                    costo: 3500, cps: ['5539', '5540', '5541', '5542'] },
-      { id: 'las-heras-algarrobal',  label: 'Las Heras (Algarrobal, Panquegua, Borbollón)',           costo: 4000, cps: ['5539', '5541'] },
-      { id: 'guaymallen',            label: 'Guaymallén (Centro y Villanueva)',                      costo: 3500, cps: ['5519', '5521', '5523', '5526'] },
-      { id: 'guaymallen-corralitos', label: 'Guaymallén (Corralitos, Rodeo de la Cruz, Corralitos)',  costo: 4000, cps: ['5525', '5527'] },
-      { id: 'maipu',                 label: 'Maipú',                                                 costo: 3500, cps: ['5511', '5513', '5515', '5516', '5517', '5522'] },
-      { id: 'lujan',                 label: 'Luján de Cuyo (Centro y Carrodilla)',                   costo: 4000, cps: ['5505', '5507'] },
-      { id: 'lujan-chacras',         label: 'Luján de Cuyo (Chacras, Vistalba, Mayor Drummond)',      costo: 4500, cps: ['5505', '5507', '5508', '5509', '5528', '5534'] },
-      { id: 'perdriel',              label: 'Perdriel',                                               costo: 4500, cps: ['5509', '5544'] },
-      { id: 'otra',                  label: 'Resto de la provincia / país',                           costo: 12000, cps: [] },
+      { id: 'mendoza-ciudad',        label: 'Ciudad de Mendoza',                                    costo: 4000, cps: ['5500', '5502'] },
+      { id: 'godoy-cruz',            label: 'Godoy Cruz',                                            costo: 4000, cps: ['5501', '5503', '5504', '5547'] },
+      { id: 'las-heras',             label: 'Las Heras (Centro y El Plumerillo)',                    costo: 4500, cps: ['5539', '5540', '5541', '5542'] },
+      { id: 'las-heras-algarrobal',  label: 'Las Heras (Algarrobal, Panquegua, Borbollón)',           costo: 5000, cps: ['5539', '5541'] },
+      { id: 'guaymallen',            label: 'Guaymallén (Centro y Villanueva)',                      costo: 4500, cps: ['5519', '5521', '5523', '5526'] },
+      { id: 'guaymallen-corralitos', label: 'Guaymallén (Corralitos, Rodeo de la Cruz, Corralitos)',  costo: 5000, cps: ['5525', '5527'] },
+      { id: 'maipu',                 label: 'Maipú',                                                 costo: 4500, cps: ['5511', '5513', '5515', '5516', '5517', '5522'] },
+      { id: 'lujan',                 label: 'Luján de Cuyo (Centro y Carrodilla)',                   costo: 5000, cps: ['5505', '5507'] },
+      { id: 'lujan-chacras',         label: 'Luján de Cuyo (Chacras, Vistalba, Mayor Drummond)',      costo: 5500, cps: ['5505', '5507', '5508', '5509', '5528', '5534'] },
+      { id: 'perdriel',              label: 'Perdriel',                                               costo: 5500, cps: ['5509', '5544'] },
+      { id: 'otra',                  label: 'Resto de la provincia / país',                           costo: 13000, cps: [] },
     ],
   };
 

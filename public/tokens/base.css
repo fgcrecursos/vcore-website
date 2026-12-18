@@ -243,9 +243,11 @@ body .vc-qty button { border-radius: 0; }
    en 40–60 px se veía pesado. El "simple." del hero queda en Bold porque es
    el único contraste fino/grueso que tiene que golpear.
    -------------------------------------------------------------------------- */
-body main :is(h1, h2, h3) { font-weight: 600; }
+/* :not(#_) suma especificidad de id para ganarle a las reglas con clase
+   de cada sección (.vc-lab h2, .vc-band h2…); los estilos en línea igual ganan. */
+body main :is(h1, h2, h3):not(#_) { font-weight: 600; }
 body .vc-how__l2 { font-weight: 600; }
-body main :is(h1, h2) { letter-spacing: -.03em; }
+body main :is(h1, h2):not(#_) { letter-spacing: -.03em; }
 
 /* --------------------------------------------------------------------------
    Trazo discontinuo (18-12-2026)

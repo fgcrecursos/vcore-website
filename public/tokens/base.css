@@ -42,3 +42,31 @@ a:hover { text-decoration: underline; }
   text-transform: uppercase;
   color: var(--text-brand);
 }
+
+/* --------------------------------------------------------------------------
+   Legibilidad con Atyp (18-12-2026)
+   Atyp Text Regular tiene trazo fino: a 13 px o menos, y más todavía con
+   texto semitransparente sobre fondos oscuros, se desdibuja. Regla: el texto
+   chico va en Medium (500) y la transparencia mínima de las etiquetas chicas
+   sobre oscuro es .62. Con prefijo `body` para ganarle a los estilos que
+   inyecta cada componente (cargan después).
+   -------------------------------------------------------------------------- */
+body .vc-pc__sub,
+body .vc-how__line-s,
+body .vc-how__cta span,
+body .vc-how__total > span,
+body .vc-how__route span,
+body .vc-how small,
+body .vc-ss-card__t span,
+body .vc-ft__bottom,
+body .vc-legal__fecha,
+body .vc-line__meta,
+body .vc-tier-msg,
+body .vc-suc-nota { font-weight: 500; }
+
+body .vc-how__line-s { color: rgba(255,255,255,.68); }
+body .vc-ft__bottom { color: rgba(255,255,255,.66); }
+body .vc-hero__label { color: rgba(255,255,255,.62); }
+body .vc-hero__stat-l,
+body .vc-hero__cue,
+body .vc-ft h5 { color: rgba(255,255,255,.62); }

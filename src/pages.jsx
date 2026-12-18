@@ -44,7 +44,9 @@ const PAGE_CSS = `
 .vc-hero__field { position: absolute; inset: 0; will-change: transform; }
 .vc-hero__mark { position: absolute; right: -190px; top: -150px; width: 860px; opacity: .055;
   pointer-events: none; will-change: transform; z-index: 1; }
-.vc-hero__label { position: absolute; left: 44px; top: 50%; transform: translateY(-50%) rotate(180deg);
+/* Va en el margen, fuera de la columna de 1180 px: con left fijo se montaba
+   sobre la bajada en pantallas de menos de ~1300 px. */
+.vc-hero__label { position: absolute; left: max(6px, calc((100vw - 1180px) / 2 - 14px)); top: 50%; transform: translateY(-50%) rotate(180deg);
   writing-mode: vertical-rl; font-size: 11.5px; font-weight: 700; letter-spacing: .32em;
   text-transform: uppercase; color: rgba(255,255,255,.45); z-index: 4; }
 .vc-hero__photo { position: absolute; right: 60px; top: 122px; width: 432px; height: 610px;
@@ -81,7 +83,7 @@ const PAGE_CSS = `
 .vc-hero__btn--ghost:hover { background: rgba(255,255,255,.12); }
 .vc-hero__stats { margin-top: auto; padding-top: 22px; width: min(620px, 100%);
   border-top: 1px solid rgba(255,255,255,.16); display: flex; gap: 52px; }
-.vc-hero__stat-v { font-family: var(--font-display); font-weight: 600; font-size: 22px;
+.vc-hero__stat-v { font-family: var(--font-mono); font-weight: 500; font-size: 20px; letter-spacing: -.02em;
   color: #fff; line-height: 1; }
 .vc-hero__stat-l { margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em;
   text-transform: uppercase; color: rgba(255,255,255,.5); }

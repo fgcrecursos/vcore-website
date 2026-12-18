@@ -1,12 +1,13 @@
 /* ==========================================================================
    Vcore · Typography tokens
-   Primary "Atyp BL" → display/headlines (substituted with Outfit).
-   Secondary neutral grotesque → body/labels (Hanken Grotesk).
+   Atyp Display → titulares · Atyp Text → cuerpo · Azeret Mono → datos.
+   Ver criterio de pesos finos en fonts.css.
    ========================================================================== */
 :root {
   /* families */
-  --font-display: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
-  --font-body:    'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Atyp Display', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'Atyp Text', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'Azeret Mono', ui-monospace, Menlo, monospace;
 
   /* weights */
   --weight-light:    300;

@@ -101,3 +101,39 @@ body .vc-orders__num { font-family: var(--font-mono); font-weight: 600; }
 /* Presentaciones (150 g, 60 cápsulas…) */
 body .vc-opt button { font-family: var(--font-mono); font-weight: 600; font-size: 13px; letter-spacing: -.01em; }
 body .vc-opt__price { font-family: var(--font-mono); font-weight: 700; }
+
+/* --------------------------------------------------------------------------
+   Azeret Mono — interacción (18-12-2026)
+   Todo lo que se toca (menú, botones, filtros) y las cintas/insignias va en
+   la mono. Es ~15 % más ancha que Atyp: baja un punto de tamaño y lleva
+   tracking negativo para que "Agregar al carrito" no desborde. Peso 600:
+   el 700/800 de la mono se empasta en botones chicos.
+   -------------------------------------------------------------------------- */
+/* Menú */
+body .vc-hd__nav button { font-family: var(--font-mono); font-weight: 600; font-size: 14px; letter-spacing: -.01em; }
+body .vc-hd__menu-link:not(.vc-hd__menu-link--ss) { font-family: var(--font-mono); font-weight: 600; letter-spacing: -.01em; }
+
+/* Botones */
+body .vc-btn,
+body .vc-hero__btn,
+body .vc-lineas__cta,
+body .vc-how__btn,
+body .vc-realizar-btn,
+body .vc-wa-btn,
+body .vc-legal__btn { font-family: var(--font-mono); font-weight: 600; letter-spacing: -.02em; }
+body .vc-btn--lg { font-size: 17px; }
+body .vc-btn--md { font-size: 15px; }
+body .vc-btn--sm { font-size: 13px; }
+body .vc-hero__btn,
+body .vc-lineas__cta { font-size: 14px; }
+body .vc-how__btn,
+body .vc-realizar-btn,
+body .vc-wa-btn { font-size: 15px; }
+
+/* Filtros de la tienda */
+body .vc-lchip { font-family: var(--font-mono); font-weight: 600; font-size: 13px; letter-spacing: -.01em; }
+
+/* Cintas e insignias */
+body .vc-badge,
+body .vc-pcard__promo,
+body .vc-pdp__promo { font-family: var(--font-mono); font-weight: 600; letter-spacing: .02em; }

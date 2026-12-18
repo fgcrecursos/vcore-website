@@ -137,3 +137,102 @@ body .vc-lchip { font-family: var(--font-mono); font-weight: 600; font-size: 13p
 body .vc-badge,
 body .vc-pcard__promo,
 body .vc-pdp__promo { font-family: var(--font-mono); font-weight: 600; letter-spacing: .02em; }
+
+/* --------------------------------------------------------------------------
+   Botones etiqueta (18-12-2026)
+   Mismo lenguaje que las llamadas del packaging ("LOTE EN CADA BOLSA"):
+   rectángulo de esquina viva, borde fino, mono en mayúsculas con tracking
+   abierto, y el trazo discontinuo con punto (ícono ArrowRight) como remate
+   de los CTA, que se estira al pasar el mouse. Los CTA principales siguen
+   llenos para no perder jerarquía; los secundarios son solo contorno.
+   Excepción: las presentaciones (150 g, 1 kg) no van en mayúsculas, porque
+   "1 KG" o "150 G" son unidades mal escritas.
+   -------------------------------------------------------------------------- */
+body .vc-btn,
+body .vc-hero__btn,
+body .vc-lineas__cta,
+body .vc-how__btn,
+body .vc-realizar-btn,
+body .vc-wa-btn,
+body .vc-legal__btn,
+body .vc-lchip,
+body .vc-opt button,
+body .vc-badge,
+body .vc-pcard__promo,
+body .vc-pdp__promo { border-radius: 2px; }
+
+body .vc-btn,
+body .vc-hero__btn,
+body .vc-lineas__cta,
+body .vc-how__btn,
+body .vc-realizar-btn,
+body .vc-wa-btn,
+body .vc-legal__btn,
+body .vc-lchip,
+body .vc-badge,
+body .vc-pcard__promo,
+body .vc-pdp__promo { text-transform: uppercase; letter-spacing: .08em; }
+
+/* Tamaños: la mono en mayúsculas ocupa más, así que baja un poco */
+body .vc-btn--lg { font-size: 14px; }
+body .vc-btn--md { font-size: 13px; }
+body .vc-btn--sm { font-size: 12px; letter-spacing: .06em; }
+body .vc-hero__btn,
+body .vc-lineas__cta,
+body .vc-how__btn,
+body .vc-realizar-btn,
+body .vc-wa-btn,
+body .vc-legal__btn { font-size: 13px; }
+body .vc-lchip { font-size: 12px; letter-spacing: .06em; }
+body .vc-badge,
+body .vc-pcard__promo,
+body .vc-pdp__promo { font-size: 11px; letter-spacing: .08em; }
+
+/* Contornos: borde fino como las llamadas */
+body .vc-btn--outline,
+body .vc-btn--ghost { --_bd: currentColor; border-width: 1.5px; }
+body .vc-hero__btn--ghost { border: 1.5px solid rgba(255,255,255,.72); }
+
+/* Sin sombra ni salto al pasar el mouse: el que se mueve es el conector */
+body .vc-hero__btn:hover,
+body .vc-lineas__cta:hover,
+body .vc-how__btn:hover { transform: none; box-shadow: none; filter: brightness(.94); }
+body .vc-hero__btn--ghost:hover { filter: none; }
+
+/* Conector discontinuo: más ancho que la flecha y se estira en hover */
+body .vc-btn svg,
+body .vc-hero__btn svg,
+body .vc-lineas__cta svg,
+body .vc-how__btn svg { flex: none; }
+body :is(.vc-btn, .vc-hero__btn, .vc-lineas__cta, .vc-how__btn) svg:has(circle) {
+  width: 30px; height: 13px; overflow: visible;
+  transition: transform .25s ease;
+}
+body :is(.vc-btn, .vc-hero__btn, .vc-lineas__cta, .vc-how__btn):hover svg:has(circle) { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  body :is(.vc-btn, .vc-hero__btn, .vc-lineas__cta, .vc-how__btn) svg:has(circle) { transition: none; }
+}
+
+/* Filtros: el punto de color queda, como el punto del conector */
+body .vc-lchip { height: 38px; padding: 0 16px; }
+
+/* Cintas: rectángulo plano, sin sombra de pastilla */
+body .vc-pcard__promo { box-shadow: none; padding: 6px 9px; }
+body .vc-btn__icon:has(circle) { width: auto; height: auto; }
+
+/* Selector de cantidad al lado del CTA: mismo rectángulo */
+body .vc-qty { border-radius: 2px; }
+body .vc-qty button { border-radius: 0; }
+
+/* Ficha en el celular: las presentaciones se reparten en una grilla que
+   siempre entra (4 por fila si caben, si no pasan a la fila siguiente) y el
+   selector de cantidad no se aplasta contra el CTA. */
+@media (max-width: 860px) {
+  body .vc-opt { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); }
+  body .vc-opt button { padding: 9px 6px; }
+  body .vc-qty { flex: none; }
+  body .vc-qty button { width: 34px; }
+  body .vc-qty span { width: 30px; }
+  body .vc-qty + .vc-btn--lg { flex: 1 1 0; min-width: 0; padding: 0 12px; gap: 8px;
+    font-size: 12.5px; letter-spacing: .05em; }
+}

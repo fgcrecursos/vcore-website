@@ -14,6 +14,12 @@ const DIACRITICS = new RegExp('[\\u0300-\\u036f]', 'g');
 function sinTildes(s) {
   return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(DIACRITICS, '');
 }
+/* Combo = su subtítulo enumera productos con su peso ("Creatina 150 g +
+   Pre-Entreno 200 g"); promo = tiene precio promocional vigente. */
+function esPromoOCombo(p) {
+  return (p.promo || /\d\s*g\s*\+/i.test(p.sub || '')) ? 1 : 0;
+}
+
 function coincideBusqueda(p, q) {
   const palabras = sinTildes(q).split(/\s+/).filter(Boolean);
   if (!palabras.length) return true;
@@ -1243,10 +1249,13 @@ function Shop({ onAdd, onOpen }) {
   });
   const [q, setQ] = useState('');
 
+  /* Promos y combos van primero; el resto conserva el orden de la base. */
   const filtered = D.products.filter(p => {
     const matchCat = cat === 'Todo' || lineaOf(p.category).id === cat;
     return matchCat && coincideBusqueda(p, q);
-  });
+  }).map((p, i) => ({ p, i }))
+    .sort((a, b) => (esPromoOCombo(b.p) - esPromoOCombo(a.p)) || (a.i - b.i))
+    .map(x => x.p);
 
   const cols = filtered.length <= 2 ? 'vc-grid--2' : filtered.length <= 3 ? 'vc-grid--3' : '';
 

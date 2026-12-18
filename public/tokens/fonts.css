@@ -4,46 +4,36 @@
    Tipografías de marca, alojadas en /fonts (woff2 recortado a latín):
      Atyp Display  → titulares, precios, nombres de producto.
      Atyp Text     → bajadas, cuerpo, etiquetas y formularios.
-     Azeret Mono   → datos técnicos (RNE, porcentajes, códigos). Licencia OFL.
+     Azeret Mono   → botones, etiquetas y datos técnicos. Licencia OFL.
 
-   Criterio de legibilidad de los trazos finos:
-   · El Thin de Atyp NO se publica: ni siquiera a 100 px aguanta sobre fotos
-     y degradados.
-   · Display Light cubre los pedidos de 200 y 300 y solo se usa en titulares
-     de 32 px o más (el contraste fino/grueso del hero). Por debajo de eso el
-     mínimo es Regular.
-   · Atyp Text no publica Light: el cuerpo nunca baja de Regular (400). Las
-     etiquetas chicas (≤ 13 px) van en Medium o más.
-   · Bold cubre 700–900: el sitio pide 800 en muchos lugares y Atyp termina
-     en Bold.
+   Pesos (18-12-2026): Frani pidió que los textos no queden en pesos
+   distintos. Cada familia publica UN peso por estilo y cada @font-face cubre
+   todo el rango 100–900, así que pida lo que pida el CSS (200, 700, 800…)
+   el navegador usa siempre el mismo archivo, sin negrita sintética:
+     · Atyp Display → Semibold (y su cursiva).
+     · Atyp Text    → Regular para el cuerpo; Semibold para lo que pide 500
+                      o más (etiquetas, precios chicos, negritas).
+     · Azeret Mono  → variable fijada en 600.
+   El Thin y el Light de Atyp no se publican (trazos demasiado finos sobre
+   fotos y degradados).
    ========================================================================== */
 
-/* ---------- Atyp Display ---------- */
-@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Light.woff2') format('woff2');
-  font-weight: 100 300; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Regular.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Medium.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: swap; }
+/* ---------- Atyp Display: un solo peso ---------- */
 @font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Semibold.woff2') format('woff2');
-  font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Bold.woff2') format('woff2');
-  font-weight: 700 900; font-style: normal; font-display: swap; }
+  font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-SemiboldItalic.woff2') format('woff2');
   font-weight: 100 900; font-style: italic; font-display: swap; }
 
-/* ---------- Atyp Text ---------- */
+/* ---------- Atyp Text: cuerpo + acento ---------- */
 @font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Regular.woff2') format('woff2');
-  font-weight: 100 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Medium.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: swap; }
+  font-weight: 100 499; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Semibold.woff2') format('woff2');
-  font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Bold.woff2') format('woff2');
-  font-weight: 700 900; font-style: normal; font-display: swap; }
+  font-weight: 500 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Italic.woff2') format('woff2');
   font-weight: 100 900; font-style: italic; font-display: swap; }
 
-/* ---------- Azeret Mono (variable 100–900; se usa de 400 para arriba) ---------- */
+/* ---------- Azeret Mono: variable fijada en 600 ----------
+   El rango del @font-face recorta el eje wght: con 600 fijo, cualquier
+   font-weight pedido se dibuja en 600. */
 @font-face { font-family: 'Azeret Mono'; src: url('/fonts/AzeretMono-Variable.woff2') format('woff2');
-  font-weight: 400 900; font-style: normal; font-display: swap; }
+  font-weight: 600; font-style: normal; font-display: swap; }

@@ -70,3 +70,34 @@ body .vc-hero__label { color: rgba(255,255,255,.62); }
 body .vc-hero__stat-l,
 body .vc-hero__cue,
 body .vc-ft h5 { color: rgba(255,255,255,.62); }
+
+/* --------------------------------------------------------------------------
+   Azeret Mono — capa técnica (18-12-2026)
+   La monoespaciada marca lo que es dato de laboratorio: etiquetas en
+   mayúsculas, numeraciones, presentaciones y registros. Nunca en párrafos
+   ni en nombres de producto. Peso mínimo 500 (600 a 12 px o menos) y menos
+   tracking que Atyp, porque la mono ya es ancha.
+   -------------------------------------------------------------------------- */
+/* Etiquetas en mayúsculas */
+body .vc-eyebrow,
+body .vc-hero__stat-l,
+body .vc-hero__cue,
+body .vc-ft h5,
+body .vc-ft-label,
+body .vc-legal__field span,
+body .vc-legal__cod > span,
+body .vc-pdp2__back,
+body .vc-about-mark__tag {
+  font-family: var(--font-mono); font-weight: 600; letter-spacing: .08em;
+}
+body .vc-hero__label { font-family: var(--font-mono); font-weight: 600; letter-spacing: .22em; }
+
+/* Numeraciones */
+body .vc-lineas__rail-n { font-family: var(--font-mono); font-weight: 600; letter-spacing: .04em; }
+body .vc-how__num { font-family: var(--font-mono); font-weight: 600; font-size: 17px; }
+body .vc-lineas__ghost { font-family: var(--font-mono); font-weight: 700; letter-spacing: -.08em; }
+body .vc-orders__num { font-family: var(--font-mono); font-weight: 600; }
+
+/* Presentaciones (150 g, 60 cápsulas…) */
+body .vc-opt button { font-family: var(--font-mono); font-weight: 600; font-size: 13px; letter-spacing: -.01em; }
+body .vc-opt__price { font-family: var(--font-mono); font-weight: 700; }

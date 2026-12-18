@@ -1379,8 +1379,8 @@ function Product({ product, onAdd, onOpen }) {
             );
           })()}
 
-          <div style={{ marginTop: 26, marginBottom: 10, fontSize: 11.5, fontWeight: 700,
-            letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--ink-500)' }}>
+          <div style={{ marginTop: 26, marginBottom: 10, fontSize: 11.5, fontWeight: 600,
+            fontFamily: 'var(--font-mono)', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-500)' }}>
             Presentación
           </div>
           <div className="vc-opt">

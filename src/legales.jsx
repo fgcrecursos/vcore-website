@@ -46,7 +46,7 @@ const LEGAL_CSS = `
 .vc-legal__btn--sec { background: transparent; border: 1px solid var(--border-default); color: var(--text-primary); }
 .vc-legal__cod { border-left: 4px solid var(--green-400); }
 .vc-legal__cod > span { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
-.vc-legal__cod > strong { display: block; font-family: ui-monospace, monospace; font-size: clamp(24px, 3vw, 32px);
+.vc-legal__cod > strong { display: block; font-family: var(--font-mono); font-weight: 600; font-size: clamp(24px, 3vw, 32px);
   margin: 6px 0 14px; letter-spacing: .04em; }
 @media (max-width: 860px) {
   .vc-legal__head { padding: 48px 0 28px; }

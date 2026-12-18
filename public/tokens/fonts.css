@@ -1,12 +1,49 @@
 /* ==========================================================================
    Vcore · Fonts
    --------------------------------------------------------------------------
-   Brand primary typeface is "Atyp BL" (commercial, used in logo + headlines).
-   Brand secondary is a neutral grotesque (used for bajadas + body copy).
-   SUBSTITUTION: display = "Outfit" (geometric, cercana al lettering del
-   packaging; se usa en contraste extremo 200 vs 800, igual que el catálogo
-   hace con la palabra "Creatina"), texto = "Hanken Grotesk".
-   Swap in the licensed Atyp BL webfonts (self-host as @font-face) when
-   available.
+   Tipografías de marca, alojadas en /fonts (woff2 recortado a latín):
+     Atyp Display  → titulares, precios, nombres de producto.
+     Atyp Text     → bajadas, cuerpo, etiquetas y formularios.
+     Azeret Mono   → datos técnicos (RNE, porcentajes, códigos). Licencia OFL.
+
+   Criterio de legibilidad de los trazos finos:
+   · El Thin de Atyp NO se publica: ni siquiera a 100 px aguanta sobre fotos
+     y degradados.
+   · Display Light cubre los pedidos de 200 y 300 y solo se usa en titulares
+     de 32 px o más (el contraste fino/grueso del hero). Por debajo de eso el
+     mínimo es Regular.
+   · Atyp Text no publica Light: el cuerpo nunca baja de Regular (400). Las
+     etiquetas chicas (≤ 13 px) van en Medium o más.
+   · Bold cubre 700–900: el sitio pide 800 en muchos lugares y Atyp termina
+     en Bold.
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ---------- Atyp Display ---------- */
+@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Light.woff2') format('woff2');
+  font-weight: 100 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Medium.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-Bold.woff2') format('woff2');
+  font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Display'; src: url('/fonts/AtypDisplay-SemiboldItalic.woff2') format('woff2');
+  font-weight: 100 900; font-style: italic; font-display: swap; }
+
+/* ---------- Atyp Text ---------- */
+@font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Regular.woff2') format('woff2');
+  font-weight: 100 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Medium.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Semibold.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Bold.woff2') format('woff2');
+  font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atyp Text'; src: url('/fonts/AtypText-Italic.woff2') format('woff2');
+  font-weight: 100 900; font-style: italic; font-display: swap; }
+
+/* ---------- Azeret Mono (variable 100–900; se usa de 400 para arriba) ---------- */
+@font-face { font-family: 'Azeret Mono'; src: url('/fonts/AzeretMono-Variable.woff2') format('woff2');
+  font-weight: 400 900; font-style: normal; font-display: swap; }

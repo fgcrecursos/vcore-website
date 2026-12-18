@@ -69,7 +69,7 @@ const PAGE_CSS = `
 .vc-hero__l1 { color: rgba(255,255,255,.9); }
 .vc-hero__l2 { font-family: var(--font-display); font-weight: 800;
   font-size: clamp(56px, 7.5vw, 108px); line-height: .92; letter-spacing: -.05em;
-  color: #fff; margin: 2px 0 2px -6px; }
+  color: #fff; margin: 2px 0; } /* sin margen negativo: con Atyp alinea solo con las líneas finas */
 .vc-hero__l3 { color: var(--green-300); }
 .vc-hero__copy p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.74);
   margin: 30px 0 0; max-width: 400px; }
@@ -167,7 +167,7 @@ const PAGE_CSS = `
 .vc-how__l1 { display: block; font-weight: 200; font-size: clamp(34px, 3.9vw, 56px);
   letter-spacing: -.025em; color: rgba(255,255,255,.88); }
 .vc-how__l2 { display: block; font-weight: 800; font-size: clamp(52px, 6.4vw, 92px);
-  letter-spacing: -.05em; color: #fff; margin-left: -4px; }
+  letter-spacing: -.04em; color: #fff; margin-left: 0; }
 .vc-how__steps { list-style: none; margin: 48px 0 0; padding: 0; }
 .vc-how__step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr);
   gap: 24px; padding-bottom: 30px; }
@@ -1499,7 +1499,7 @@ function AboutPage() {
         <div style={{ position: 'absolute', inset: 0, background: 'var(--vignette)', pointerEvents: 'none' }} />
         <div className="vc-wrap" style={{ position: 'relative', zIndex: 1 }}>
           <div className="vc-about-hero" style={{ paddingTop: 80, paddingBottom: 88, maxWidth: 640, color: '#EAF0EC' }}>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(40px,5vw,70px)',
+            <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'clamp(40px,5vw,70px)',
               letterSpacing: '-.03em', lineHeight: .97, margin: '0 0 26px' }}>
               Nutrición funcional<br />
               <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--green-400)' }}>para la vida real.</em>
@@ -1517,7 +1517,7 @@ function AboutPage() {
         <section className="vc-section">
           <div className="vc-about-story">
             <div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 38,
+              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 38,
                 letterSpacing: '-.025em', lineHeight: 1.05, margin: '0 0 22px' }}>
                 Empezamos como <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--green-700)' }}>clientes frustrados</em>
               </h2>
@@ -1546,7 +1546,7 @@ function AboutPage() {
         <div className="vc-wrap">
           <section className="vc-section">
             <div style={{ textAlign: 'center', marginBottom: 44 }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 38,
+              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 38,
                 letterSpacing: '-.025em', margin: '0 auto', maxWidth: 520, lineHeight: 1.1 }}>
                 Tres principios que no negociamos
               </h2>
@@ -1558,7 +1558,7 @@ function AboutPage() {
                   <div key={v.title} style={{ background: 'var(--surface-card)', borderRadius: 'var(--radius-xl)',
                     padding: '28px 26px', border: '1px solid var(--paper-200)' }}>
                     <div className="vc-ben__icon"><Ic size={22} /></div>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21,
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 21,
                       letterSpacing: '-.01em', margin: '0 0 10px' }}>{v.title}</h3>
                     <p style={{ fontSize: 14.5, color: 'var(--ink-700)', margin: 0, lineHeight: 1.6 }}>{v.desc}</p>
                   </div>
@@ -1593,7 +1593,7 @@ function AboutPage() {
         <div className="vc-about-cta" style={{ display: 'flex', alignItems: 'center', gap: 32, background: 'var(--surface-card)',
           border: '1px solid var(--paper-200)', borderRadius: 'var(--radius-xl)', padding: '32px 40px' }}>
           <div style={{ flex: 1 }}>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 26,
+            <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 26,
               letterSpacing: '-.02em', margin: '0 0 10px' }}>¿Tenés preguntas?</h3>
             <p style={{ fontSize: 15, color: 'var(--ink-600)', margin: 0 }}>
               Escribinos por WhatsApp — respondemos en minutos.
@@ -1634,7 +1634,7 @@ function AdminPage() {
       <div className="vc-admin">
         <div className="vc-admin__login">
           <Eyebrow tone="ink">Panel de administración</Eyebrow>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 28,
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 28,
             letterSpacing: '-.02em', margin: '16px 0 24px' }}>
             Ingresar
           </h2>

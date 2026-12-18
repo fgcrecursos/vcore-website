@@ -4,7 +4,7 @@ const React = window.React;
 function mk(paths, opts = {}) {
   return function Icon({ size = 20, stroke = 2, className = '', style }) {
     return React.createElement('svg', {
-      width: size, height: size, viewBox: '0 0 24 24', fill: opts.fill ? 'currentColor' : 'none',
+      width: opts.ancho ? size * opts.ancho : size, height: size, viewBox: opts.viewBox || '0 0 24 24', fill: opts.fill ? 'currentColor' : 'none',
       stroke: opts.fill ? 'none' : 'currentColor', strokeWidth: stroke,
       strokeLinecap: 'round', strokeLinejoin: 'round', className, style: { display: 'block', ...style },
       dangerouslySetInnerHTML: { __html: paths },
@@ -17,7 +17,11 @@ const Icons = {
   Cart: mk('<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>'),
   Search: mk('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
   Menu: mk('<path d="M4 12h16M4 6h16M4 18h16"/>'),
-  ArrowRight: mk('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
+  /* Conector del packaging: trazo discontinuo que termina en un punto
+     (las llamadas "Lote en cada bolsa", "Envasada en Mendoza"…). Reemplaza
+     a la flecha en todos los CTA. */
+  ArrowRight: mk('<path d="M1 7h22" stroke-linecap="butt" stroke-dasharray="4.2 3"/><circle cx="28.4" cy="7" r="3.2" fill="currentColor" stroke="none"/>',
+    { viewBox: '0 0 32 14', ancho: 32 / 14 }),
   Check: mk('<path d="M20 6 9 17l-5-5"/>'),
   Plus: mk('<path d="M5 12h14M12 5v14"/>'),
   Minus: mk('<path d="M5 12h14"/>'),

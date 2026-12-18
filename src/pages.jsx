@@ -540,7 +540,7 @@ const PAGE_CSS = `
   .vc-lab__cols { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
   .vc-lab__foot { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 40px; }
   .vc-lab__ghost { display: none; }
-  .vc-pdp2 { grid-template-columns: 1fr; min-height: 0; }
+  .vc-pdp2 { grid-template-columns: minmax(0, 1fr); min-height: 0; } /* 1fr a secas se estiraba con un nombre largo ("Creatina Monohidrato") y la ficha desbordaba */
   .vc-pdp2__art { padding: 72px 0 48px; }
   .vc-pdp2__ghost { font-size: 110px; left: -14px; }
   .vc-pdp2__panel { padding: 36px 20px 56px; }

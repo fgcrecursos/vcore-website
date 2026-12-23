@@ -75,15 +75,13 @@ const PAGE_CSS = `
 .vc-hero__inner { position: relative; z-index: 4; min-height: 780px; display: flex;
   flex-direction: column; justify-content: center; padding-top: 130px; padding-bottom: 56px;
   box-sizing: border-box; }
-.vc-hero__copy { width: min(620px, 100%); color: #fff; }
-.vc-hero__l1, .vc-hero__l2, .vc-hero__l3 { display: block; }
-.vc-hero__l1, .vc-hero__l3 { font-family: var(--font-display); font-weight: 200;
-  font-size: clamp(32px, 4.3vw, 62px); line-height: 1; letter-spacing: -.025em; }
-.vc-hero__l1 { color: rgba(255,255,255,.9); }
-.vc-hero__l2 { font-family: var(--font-display); font-weight: 800;
-  font-size: clamp(56px, 7.5vw, 108px); line-height: .92; letter-spacing: -.05em;
-  color: #fff; margin: 2px 0; } /* sin margen negativo: con Atyp alinea solo con las líneas finas */
-.vc-hero__l3 { color: var(--green-300); }
+.vc-hero__copy { width: min(700px, 100%); color: #fff; }
+/* Un solo cuerpo para todo el titular, igual que la banda "Democratizar el
+   bienestar": el acento lo da la cursiva verde, no el cambio de escala. */
+.vc-hero__copy h1 { margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(28px, 4.3vw, 62px); line-height: 1.04; color: #EAF0EC; }
+.vc-hero__copy h1 span, .vc-how h2 span { display: block; }
+.vc-hero__copy h1 em, .vc-how h2 em { font-style: italic; color: var(--green-400); }
 .vc-hero__copy p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.74);
   margin: 30px 0 0; max-width: 400px; }
 .vc-hero__ctas { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
@@ -176,11 +174,8 @@ const PAGE_CSS = `
   pointer-events: none; z-index: 0; }
 .vc-how__inner { position: relative; z-index: 1; padding-top: 104px; padding-bottom: 104px;
   display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 88px; align-items: center; }
-.vc-how h2 { margin: 0; font-family: var(--font-display); line-height: .94; }
-.vc-how__l1 { display: block; font-weight: 200; font-size: clamp(34px, 3.9vw, 56px);
-  letter-spacing: -.025em; color: rgba(255,255,255,.88); }
-.vc-how__l2 { display: block; font-weight: 800; font-size: clamp(52px, 6.4vw, 92px);
-  letter-spacing: -.04em; color: #fff; margin-left: 0; }
+.vc-how h2 { margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(34px, 4.3vw, 62px); line-height: 1.04; color: #EAF0EC; }
 .vc-how__steps { list-style: none; margin: 48px 0 0; padding: 0; }
 .vc-how__step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr);
   gap: 24px; padding-bottom: 30px; }
@@ -537,6 +532,7 @@ const PAGE_CSS = `
   .vc-hero__pack { right: 14px; top: 160px; width: 132px; height: 166px; border-radius: 14px; }
   .vc-hero__inner { min-height: 0; padding-top: 30px; padding-bottom: 40px;
     transform: none !important; opacity: 1 !important; }
+  .vc-hero__copy h1, .vc-how h2 { font-size: clamp(22px, 8.2vw, 62px); } /* "Suplementación simple" entra en una línea desde 320 px */
   .vc-hero__copy p { font-size: 15.5px; }
   .vc-hero__stats { gap: 26px; margin-top: 34px; }
   .vc-banner__arr { display: none; }
@@ -745,9 +741,8 @@ const HERO_STATS = [
 const SLIDES = [
   {
     eyebrow: 'Línea 01 — Rendimiento y Fuerza',
-    l1: 'Suplementación',
-    l2: 'simple.',
-    l3: 'para tu vida.',
+    l1: 'Suplementación simple',
+    l2: <>para tu <em>vida.</em></>,
     body: 'Creatina, magnesios y vitaminas fraccionados en nuestro propio laboratorio. Para quien camina, entrena o simplemente quiere llegar entero al final del día.',
     field: LINEAS[0].field,
     photo: '/assets/lifestyle-estiramiento-manana.jpg',
@@ -764,7 +759,6 @@ function bannerToSlide(b) {
     eyebrow: b.eyebrow || '',
     l1: '',
     l2: b.title || '',
-    l3: '',
     body: b.subtitle || '',
     field: b.bg || LINEAS[0].field,
     photo: b.photo || '',
@@ -826,10 +820,9 @@ function HeroBanner({ onNav }) {
           <div className="vc-wrap vc-hero__inner"
             style={{ transform: `translateY(${y * 0.2}px)`, opacity: Math.max(0, 1 - y / 900) }}>
             <div className="vc-hero__copy">
-              <h1 style={{ margin: 0 }}>
-                {s.l1 && <span className="vc-hero__l1">{s.l1}</span>}
-                <span className="vc-hero__l2">{s.l2}</span>
-                {s.l3 && <span className="vc-hero__l3">{s.l3}</span>}
+              <h1>
+                {s.l1 && <span>{s.l1}</span>}
+                <span>{s.l2}</span>
               </h1>
               <p>{s.body}</p>
               <div className="vc-hero__ctas">
@@ -1086,8 +1079,8 @@ function HowToBuy() {
       <div className="vc-wrap vc-how__inner">
         <div className="vc-reveal">
           <h2>
-            <span className="vc-how__l1">Del carrito</span>
-            <span className="vc-how__l2">a tu puerta.</span>
+            <span>Del carrito</span>
+            <span>a tu <em>puerta.</em></span>
           </h2>
 
           <ol className="vc-how__steps">

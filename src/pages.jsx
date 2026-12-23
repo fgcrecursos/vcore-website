@@ -5,6 +5,7 @@ const { Button, Badge, Card, StatRing, Eyebrow, Tag } = window.VcoreDesignSystem
 const I = window.VcoreIcons;
 const D = window.VcoreData;
 const ProductImage = window.VcoreProductImage;
+const Setas = window.VcoreSomosSetas;
 
 /* Búsqueda del catálogo: minúsculas y sin tildes, así "colageno" encuentra
    "Colágeno" y "colágeno" encuentra "Colageno". Cada palabra de la búsqueda
@@ -18,6 +19,18 @@ function sinTildes(s) {
    Pre-Entreno 200 g"); promo = tiene precio promocional vigente. */
 function esPromoOCombo(p) {
   return (p.promo || /\d\s*g\s*\+/i.test(p.sub || '')) ? 1 : 0;
+}
+
+/* Orden del catálogo: destacados → combos y promociones → más vendidos → el
+   resto. Dentro de cada grupo se respeta el orden de la base, salvo los más
+   vendidos, que van por ventas. */
+function ordenarCatalogo(products) {
+  const destacados = products.filter(p => p.featured);
+  const promos = products.filter(p => !p.featured && esPromoOCombo(p));
+  const quedan = products.filter(p => !p.featured && !esPromoOCombo(p));
+  const vendidos = [...new Set([...D.masVendidos, ...D.MAS_VENDIDOS_BASE])]
+    .map(id => quedan.find(p => p.id === id)).filter(Boolean).slice(0, D.CUANTOS_MAS_VENDIDOS);
+  return [...destacados, ...promos, ...vendidos, ...quedan.filter(p => !vendidos.includes(p))];
 }
 
 function coincideBusqueda(p, q) {
@@ -1233,6 +1246,9 @@ function Home({ onNav, onAdd, onOpen }) {
 
       {false && <VolumeTiers />}
 
+      {/* Combos y destacados de Somos Setas: llevan a somossetas.com.ar */}
+      <Setas.Destacados />
+
       <LaboratorioBand />
 
       <HowToBuy />
@@ -1251,13 +1267,14 @@ function Shop({ onAdd, onOpen }) {
   });
   const [q, setQ] = useState('');
 
-  /* Promos y combos van primero; el resto conserva el orden de la base. */
-  const filtered = D.products.filter(p => {
+  const setas = Setas.useSomosSetas();
+  const enSetas = q.trim().length <= 1 ? [] : Setas.buscarEnSomosSetas(setas, q);
+
+  /* Se ordena el catálogo entero y después se filtra. */
+  const filtered = ordenarCatalogo(D.products).filter(p => {
     const matchCat = cat === 'Todo' || lineaOf(p.category).id === cat;
     return matchCat && coincideBusqueda(p, q);
-  }).map((p, i) => ({ p, i }))
-    .sort((a, b) => (esPromoOCombo(b.p) - esPromoOCombo(a.p)) || (a.i - b.i))
-    .map(x => x.p);
+  });
 
   const cols = filtered.length <= 2 ? 'vc-grid--2' : filtered.length <= 3 ? 'vc-grid--3' : '';
 
@@ -1290,7 +1307,9 @@ function Shop({ onAdd, onOpen }) {
         </div>
       </section>
       <section style={{ paddingBottom: 56 }}>
-        {filtered.length === 0 ? (
+        {filtered.length === 0 && enSetas.length > 0 ? (
+          <p style={{ margin: 0, fontSize: 15, color: 'var(--ink-500)' }}>En Vcore no hay productos para "{q.trim()}", pero sí en Somos Setas.</p>
+        ) : filtered.length === 0 ? (
           <div className="vc-empty">
             <I.Search size={40} />
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, margin: '0 0 8px' }}>
@@ -1304,6 +1323,7 @@ function Shop({ onAdd, onOpen }) {
           </div>
         )}
       </section>
+      <Setas.EnTienda resultados={enSetas} />
     </main>
   );
 }
@@ -1442,6 +1462,8 @@ function SearchOverlay({ open, onClose, onOpen }) {
 
   const corta = q.trim().length <= 1;
   const results = corta ? [] : D.products.filter(p => coincideBusqueda(p, q));
+  const setas = Setas.useSomosSetas(open);
+  const enSetas = corta ? [] : Setas.buscarEnSomosSetas(setas, q);
 
   return (
     <>
@@ -1452,14 +1474,21 @@ function SearchOverlay({ open, onClose, onOpen }) {
             <I.Search size={20} />
             <input
               autoFocus
-              placeholder="Buscar suplementos…"
+              placeholder="Buscar productos…"
               value={q}
               onChange={e => setQ(e.target.value)}
             />
           </div>
           <hr className="vc-search-sep" />
           <div className="vc-search-results">
-            {results.length === 0 && !corta && (
+            {/* Con muchos resultados propios, el bloque de Somos Setas queda lejos: se avisa arriba. */}
+            {results.length > 4 && enSetas.length > 0 && (
+              <button type="button" className="vc-sres-salto"
+                onClick={() => document.getElementById('resultados-somos-setas')?.scrollIntoView({ block: 'start' })}>
+                También hay {enSetas.length} en Somos Setas
+              </button>
+            )}
+            {results.length === 0 && enSetas.length === 0 && !corta && (
               <div className="vc-search-empty">Sin resultados para "{q.trim()}".</div>
             )}
             {results.length === 0 && corta && (
@@ -1475,6 +1504,7 @@ function SearchOverlay({ open, onClose, onOpen }) {
                 <span className="vc-sres__price">{D.fmt(p.price)}</span>
               </div>
             ))}
+            <Setas.Resultados resultados={enSetas} onClose={onClose} />
           </div>
         </div>
       )}

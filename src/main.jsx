@@ -23,6 +23,7 @@ function loadBundle() {
   await import('./backend.jsx');   // window.VcoreBackend (Supabase + Cloudinary)
   await import('./data.jsx');
   await import('./shell.jsx');
+  await import('./somos-setas.jsx');   // window.VcoreSomosSetas (home y buscadores)
   await import('./pages.jsx');
   await import('./legales.jsx');   // window.VcoreLegalPage (#/legales/...)
   await import('./sucursal-selector.jsx');   // window.VcoreSelectorSucursal (carrito y panel)

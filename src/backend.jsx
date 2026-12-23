@@ -79,6 +79,14 @@ const Backend = {
     if (error) { console.error('[Vcore] fetchProducts', error.message); return null; }
     return data;
   },
+  /* Ids de los más vendidos, en orden (supabase/mas-vendidos-2026-12-23.sql).
+     null = la función no está o falló: la tienda usa MAS_VENDIDOS_BASE. */
+  async fetchMasVendidos() {
+    const c = sb(); if (!c) return null;
+    const { data, error } = await c.rpc('vc_mas_vendidos', {}, { get: true });
+    if (error) { console.warn('[Vcore] Sin ranking de más vendidos:', error.message); return null; }
+    return (data || []).map(f => f.producto_id);
+  },
   async saveProduct(p) {
     const c = sb(); if (!c) throw new Error('Backend no configurado');
     const row = {

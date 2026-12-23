@@ -137,6 +137,13 @@ export default function App() {
     }
   }
 
+  /* Entrar directo a una ficha (link desde Somos Setas, WhatsApp, un anuncio) de
+     un producto que no está en el catálogo de respaldo mostraba otro producto
+     hasta que llegaba la base: mientras tanto se espera. */
+  const rutaFicha = page === 'product' ? parseHash() : null;
+  const esperandoFicha = !!rutaFicha && rutaFicha.page === 'product' && !window.VcoreData.cargado
+    && (!active || active.id !== rutaFicha.id);
+
   const count = cart.reduce((s, it) => s + it.qty, 0);
 
   if (page === 'admin') {
@@ -160,7 +167,8 @@ export default function App() {
 
       {page === 'home'     && <Home onNav={nav} onAdd={addToCart} onOpen={openProduct} />}
       {page === 'shop'     && <Shop onAdd={addToCart} onOpen={openProduct} />}
-      {page === 'product'  && <Product product={active} onAdd={addToCart} onOpen={openProduct} />}
+      {esperandoFicha && <main className="vc-wrap" style={{ minHeight: '70vh' }} aria-busy="true" />}
+      {page === 'product'  && !esperandoFicha && <Product product={active} onAdd={addToCart} onOpen={openProduct} />}
       {page === 'nosotros' && <AboutPage />}
       {page === 'legales'  && <LegalPage slug={legalSlug} />}
 

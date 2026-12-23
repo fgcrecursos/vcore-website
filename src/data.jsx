@@ -112,9 +112,25 @@ window.VcoreData = {
 
   get _backendOn() { return !!(window.VcoreBackend && window.VcoreBackend.isOn()); },
 
+  /* Más vendidos, en orden. `masVendidos` llega de la base (pedidos de los
+     últimos 180 días). MAS_VENDIDOS_BASE es el ranking de los mismos
+     suplementos en los pedidos de Somos Setas al 23-12-2026, donde se venían
+     vendiendo: se usa mientras la base no responde y completa el ranking
+     mientras Vcore tenga pocos pedidos propios. */
+  masVendidos: [],
+  MAS_VENDIDOS_BASE: ['creatina', 'triple-mag', 'colageno-plus', 'citrato-magnesio', 'glicinato-magnesio',
+    'colageno', 'magnesio-potasio', 'espirulina', 'vitamina-c', 'citrato-potasio', 'citrato-magnesio-polvo', 'maca'],
+  CUANTOS_MAS_VENDIDOS: 8,
+
+  /* true cuando ya se intentó leer el catálogo real (ver App.jsx) */
+  cargado: false,
+
   /* Carga inicial desde Supabase → refresca caché + localStorage y avisa a la app */
   async loadFromBackend() {
-    if (!this._backendOn) return;
+    if (!this._backendOn) { this.cargado = true; return; }
+    window.VcoreBackend.fetchMasVendidos().then(ids => {
+      if (ids && ids.length) { this.masVendidos = ids; window.dispatchEvent(new CustomEvent('vc:data-loaded')); }
+    }).catch(() => {});
     try {
       const [products, codes, config, bannersRaw] = await Promise.all([
         window.VcoreBackend.fetchProducts(),
@@ -133,6 +149,7 @@ window.VcoreData = {
     } catch (e) {
       console.error('[Vcore] loadFromBackend', e && e.message);
     }
+    this.cargado = true;
     window.dispatchEvent(new CustomEvent('vc:data-loaded'));
   },
 

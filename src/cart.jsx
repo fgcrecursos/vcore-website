@@ -23,8 +23,9 @@ const CART_CSS = `
 .vc-cart { position: fixed; top: 0; right: 0; height: 100dvh; width: min(420px, 100vw);
   background: var(--paper-050); z-index: 45; display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
-  box-shadow: -8px 0 40px rgba(0,0,0,.18); }
-.vc-cart.open { transform: translateX(0); }
+  }
+/* La sombra va solo abierto: cerrado asomaba en el borde sobre fondos claros. */
+.vc-cart.open { transform: translateX(0); box-shadow: -8px 0 40px rgba(0,0,0,.18); }
 /* El formulario del pedido vive en el pie y es más alto que la pantalla: todo
    el carrito scrollea como una sola columna (antes solo scrolleaba la lista de
    productos, que quedaba en 0 px, y el pie no se podía recorrer). El encabezado
